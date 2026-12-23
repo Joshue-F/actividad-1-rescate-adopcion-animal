@@ -1,0 +1,12 @@
+digraph G { graph [nodesep=.28,ranksep=.55]; node [shape=record style=filled fillcolor="#ecf7f5" color="#175561" fontname="DejaVu Sans" fontsize=14];edge [color="#175561" fontname="DejaVu Sans" fontsize=12];
+U[label="{VistaIngreso|+ mostrarCódigo()}"];G[label="{ControladorIngreso|+ registrarIngreso()}"]
+T[label="{GestorCasos|+ abrirCaso()}"];N[label="{Publicador|+ suscribir()|+ notificar()}"]
+O[label="{«interfaz» Observador|+ actualizar()}"];V[label="AvisoVoluntario"]
+F[label="{«abstracta» Creador|+ abrir()|# crearExpediente()}"]
+D[label="CreadorPerro"];B[label="CreadorGato"];L[label="CreadorSilvestre"]
+X[label="FichaPerro"];Y[label="FichaGato"];Z[label="FichaSilvestre"];E[label="«abstracta» Expediente"]
+U->G->T;T->F;T->N;N->O[headlabel="0..*"];O->V[dir=back arrowtail=empty style=dashed]
+F->{D B L}[dir=back arrowtail=empty]
+D->X[style=dashed label="«crea»"];B->Y[style=dashed label="«crea»"];L->Z[style=dashed label="«crea»"]
+{X Y Z}->E[arrowhead=empty]
+}

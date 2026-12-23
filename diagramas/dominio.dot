@@ -1,0 +1,17 @@
+digraph G { graph [nodesep=.28,ranksep=.55]; node [shape=record style=filled fillcolor="#ecf7f5" color="#175561" fontname="DejaVu Sans" fontsize=14];edge [color="#175561" fontname="DejaVu Sans" fontsize=12];
+C[label="{CasoRescate|− código, estado|+ asignar()\l+ cambiarEstado()\l}"]
+R[label="{Reporte|− lugar, fecha|+ confirmar()}"]
+E[label="{Expediente|− especie|+ registrarControl()}"]
+P[label="{«abstracta» Personal|− id, disponibilidad|+ aceptarCaso()}"]
+V[label="Voluntario"];M[label="{Veterinario|+ emitirAlta()}"]
+S[label="{Solicitud|− fecha, resultado|+ evaluar()}"]
+A[label="{Adopción|− fecha, acta|+ formalizar()}"]
+H[label="{CambioEstado|− fecha, autor, motivo}"]
+R->C[dir=none taillabel="1" headlabel="0..1"]
+C->E[dir=both arrowtail=diamond arrowhead=none taillabel="1" headlabel="1"]
+C->P[dir=none taillabel="0..*" headlabel="0..1"]
+C->H[dir=both arrowtail=diamond arrowhead=none taillabel="1" headlabel="1..*"]
+P->V[dir=back arrowtail=empty];P->M[dir=back arrowtail=empty]
+E->S[dir=none taillabel="1" headlabel="0..*"]
+S->A[dir=none taillabel="1" headlabel="0..1"]
+}
