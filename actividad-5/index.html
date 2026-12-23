@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Huella · Biblioteca de componentes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="barra">
+      <strong class="marca">
+        <svg viewBox="0 0 64 64" width="36" height="36" fill="currentColor" aria-hidden="true">
+          <ellipse cx="10" cy="25" rx="6" ry="9"/><ellipse cx="24" cy="14" rx="6" ry="10"/>
+          <ellipse cx="40" cy="14" rx="6" ry="10"/><ellipse cx="54" cy="25" rx="6" ry="9"/>
+          <path d="M32 27C22 27 4 49 14 56Q18 60 32 55Q46 60 50 56C60 49 42 27 32 27Z"/>
+        </svg> Huella
+      </strong>
+      <nav aria-label="Secciones">
+        <a href="#paleta">Paleta</a>
+        <a href="#controles">Controles</a>
+        <a href="#casos">Tarjetas</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <p class="rotulo">REFUGIO ANIMAL &nbsp; / &nbsp; UI KIT 1.0</p>
+    <h1>Biblioteca de componentes</h1>
+    <p>Colores, controles y fichas para el seguimiento de rescates.</p>
+    <section id="paleta">
+      <h2>01 · Paleta de color</h2>
+      <ul class="muestras">
+        <li>Primario <code>#116455</code></li>
+        <li>Secundario <code>#494583</code></li>
+        <li>Éxito <code>#226337</code></li>
+        <li>Error <code>#AC293E</code></li>
+        <li>Advertencia <code>#854400</code></li>
+      </ul>
+    </section>
+    <!-- El formulario activa la validación nativa sin enviar datos a un servidor. -->
+    <form id="controles" class="panel" action="#vista">
+      <section>
+        <h2>02 · Campos del rescate</h2>
+        <label for="nombre">Nombre provisional</label>
+        <input class="campo" id="nombre" placeholder="Ej. Mora" required minlength="2">
+        <label for="especie">Categoría</label>
+        <select class="campo" id="especie" required>
+          <option value="">Selecciona una categoría</option>
+          <option>Perros</option>
+          <option>Gatos</option>
+          <option>Fauna silvestre</option>
+        </select>
+      </section>
+      <section>
+        <h2>03 · Botones y urgencia</h2>
+        <div class="fila">
+          <button class="btn primario" type="submit">Validar</button>
+          <a class="btn secundario" href="#casos">Ver fichas</a>
+          <button class="btn peligro" type="reset">Limpiar</button>
+        </div>
+        <p class="ayuda">Prueba el formulario con datos ficticios. No se guardan cambios.</p>
+        <div class="fila">
+          <span class="badge alta">Alta</span>
+          <span class="badge media">Media</span>
+          <span class="badge baja">Baja</span>
+        </div>
+      </section>
+    </form>
+    <p id="vista">Campos válidos. La demostración ha finalizado sin guardar datos. <a href="#controles">Volver</a></p>
+    <section id="casos">
+      <h2>04 · Tarjetas de rescate</h2>
+      <div class="rejilla">
+        <!-- Cada ficha mantiene su prioridad visible incluso cuando está cerrada. -->
+        <article class="card">
+          <div class="ficha">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="40" r="40" fill="#F8DBCA"/>
+              <path fill="#48415A" d="M13 45L17 12 32 25Q40 23 48 25L64 12 67 45Q66 65 40 65T13 45"/>
+              <path fill="#FFF2DA" d="M40 33Q38 45 28 50Q20 63 40 65Q60 63 52 50Q42 45 40 33"/>
+              <g fill="#FFE190"><circle cx="28" cy="42" r="4"/><circle cx="52" cy="42" r="4"/></g>
+              <path fill="#BB5363" d="M35 50H45L40 55Z"/>
+            </svg>
+            <div><h3>Mora</h3>R-002 · Gata</div>
+            <span class="badge alta">Alta</span>
+          </div>
+          <details><summary>En tratamiento</summary><p>Revisión veterinaria pendiente.</p></details>
+        </article>
+        <article class="card">
+          <div class="ficha">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="40" r="40" fill="#D4EBE3"/>
+              <path fill="#206A67" d="M19 64V38A21 21 0 0 1 61 38V64Z"/>
+              <circle cx="44" cy="36" r="14" fill="#FFF7DC"/><circle cx="46" cy="34" r="4"/>
+              <path fill="#F6AA40" d="M55 32Q76 33 66 55L54 45Z"/>
+              <path fill="#76B991" d="M13 59Q14 36 36 46Q35 68 13 59"/>
+            </svg>
+            <div><h3>Río</h3>R-001 · Ave</div>
+            <span class="badge media">Media</span>
+          </div>
+          <details><summary>Rescatado</summary><p>Fauna silvestre. Derivación en coordinación.</p></details>
+        </article>
+        <article class="card">
+          <div class="ficha">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="40" r="40" fill="#FCE8B9"/>
+              <rect x="18" y="18" width="44" height="48" rx="20" fill="#D0833E"/>
+              <path fill="#844527" d="M29 19Q6 16 8 49Q23 56 29 19M51 19Q74 16 72 49Q57 56 51 19"/>
+              <ellipse cx="40" cy="54" rx="15" ry="12" fill="#FFF5DD"/>
+              <g fill="#302632"><circle cx="31" cy="39" r="3"/><circle cx="49" cy="39" r="3"/><ellipse cx="40" cy="50" rx="6" ry="4"/></g>
+            </svg>
+            <div><h3>Sol</h3>R-003 · Perro</div>
+            <span class="badge baja">Baja</span>
+          </div>
+          <details><summary>Disponible para adopción</summary><p>Alta registrada. Puede recibir solicitudes.</p></details>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer>Refugio Huella · Demostración académica</footer>
+</body>
+</html>

@@ -1,0 +1,134 @@
+/* 1. Valores compartidos y modelo de cajas */
+:root {
+  --primario: #116455;
+  --secundario: #494583;
+  --exito: #226337;
+  --error: #ac293e;
+  --advertencia: #854400;
+  --tinta: #172f32;
+  --borde: #d2dfda;
+  --radio: 1rem;
+  --sombra: 0 5px 18px #14332c0c;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 1rem/1.5 system-ui, sans-serif;
+  background: #f5f8f5;
+  color: var(--tinta);
+}
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.12; letter-spacing: -.04em; margin: .4rem 0; }
+h2 { font-size: 1.16rem; margin-bottom: 1rem; }
+a, summary { color: var(--primario); font-weight: 650; }
+:is(a, button, summary):focus-visible {
+  outline: 3px solid #1742a2;
+  outline-offset: 4px;
+}
+header { background: white; border-bottom: 1px solid var(--borde); }
+.barra, main, footer { width: min(1100px, 92%); margin: auto; }
+.barra, .marca, nav, .fila, .ficha {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+.barra { justify-content: space-between; padding: 1rem 0; }
+.marca { color: var(--primario); font-size: 1.6rem; letter-spacing: -.05em; }
+nav a { text-decoration: none; padding: .5rem .2rem; }
+nav a:hover { text-decoration: underline; }
+main { padding: 2rem 0; }
+.rotulo { font-size: .78rem; color: var(--primario); font-weight: 750; letter-spacing: .1em; }
+main > section, .panel { margin-top: 1.7rem; }
+footer { padding: 1rem 0; border-top: 1px solid var(--borde); }
+
+/* 2. Muestras y composiciones adaptables */
+.muestras, .panel, .rejilla { display: grid; gap: 1rem; }
+.muestras {
+  grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.muestras li {
+  background: var(--tono, var(--primario));
+  color: white;
+  border-radius: .8rem;
+  padding: .85rem 1rem;
+  font-weight: 650;
+}
+.muestras code { display: block; font-size: .85rem; }
+.muestras li:nth-child(2), .secundario { --tono: var(--secundario); }
+.muestras li:nth-child(3), .baja { --tono: var(--exito); }
+.muestras li:nth-child(4), .peligro, .alta { --tono: var(--error); }
+.muestras li:nth-child(5), .media { --tono: var(--advertencia); }
+.panel, .card {
+  padding: 1.25rem;
+  border: 1px solid var(--borde);
+  background: white;
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+.panel { grid-template-columns: 1fr 1fr; gap: 2rem; }
+.panel > section { min-width: 0; }
+
+/* 3. Campos y botones reutilizables */
+label { display: block; font-weight: 600; font-size: .92rem; }
+.campo {
+  display: block;
+  width: 100%;
+  margin-top: .3rem;
+  padding: .68rem .8rem;
+  border: 1px solid #788980;
+  border-radius: .55rem;
+  font: inherit;
+  color: inherit;
+  background: white;
+}
+select.campo { appearance: none; padding-right: 2rem; background: white linear-gradient(45deg, transparent 50%, #116455 50%) right 1rem center / .6rem .6rem no-repeat; }
+.campo + label { margin-top: .75rem; }
+.campo:focus {
+  border-color: var(--primario);
+  outline: 2px solid var(--primario);
+  box-shadow: 0 0 0 5px #d0ede3;
+}
+.btn {
+  background: var(--tono, var(--primario));
+  color: white;
+  font: inherit;
+  font-weight: 650;
+  text-decoration: none;
+  border: 0;
+  border-radius: .65rem;
+  padding: .7rem 1.1rem;
+  cursor: pointer;
+}
+.primario { --tono: var(--primario); }
+.btn:hover { filter: brightness(.83); }
+.btn:focus { outline: 3px solid #1742a2; outline-offset: 3px; }
+.ayuda { margin: 1rem 0; color: #495b59; }
+#vista { display: none; }
+#vista:target { display: block; padding: 1rem; background: #e1f4e7; color: var(--exito); }
+
+/* 4. Prioridades con nombre visible y fichas desplegables */
+.badge {
+  font-size: .85rem;
+  font-weight: 700;
+  padding: .3rem .8rem;
+  color: var(--tono);
+  border-radius: 2rem;
+}
+.alta { background: #ffe6eb; }
+.media { background: #ffedcf; }
+.baja { background: #def5e3; }
+.rejilla { grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr)); }
+.ficha svg { width: 4rem; height: 4rem; }
+.ficha .badge { margin-left: auto; }
+details { margin-top: 1rem; border-top: 1px solid var(--borde); }
+summary { padding-top: .85rem; cursor: pointer; }
+details[open] p { margin-top: .5rem; }
+@media (max-width: 52rem) {
+  .panel { grid-template-columns: 1fr; }
+  .barra { justify-content: center; }
+  main { padding-top: 1.25rem; }
+}
