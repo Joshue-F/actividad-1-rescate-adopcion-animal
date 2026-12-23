@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reportar ingreso | Refugio Huella</title>
+</head>
+<body>
+  <header>
+    <img src="assets/img/huella.svg" width="42" height="42" alt="Refugio Huella">
+    <nav aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="reportar.html" aria-current="page">Reportar ingreso</a>
+      <a href="rescates.html">Casos registrados</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Reportar un nuevo ingreso</h1>
+    <section>
+      <h2>Datos del rescate</h2>
+      <p>Completa todos los campos con datos ficticios. La prueba no guarda cambios.</p>
+      <form action="rescates.html" method="get">
+        <p>
+          <label for="nombre">Nombre provisional o título del caso</label>
+          <input id="nombre" name="nombre" required minlength="2" maxlength="60" pattern=".*[^&#32;].*">
+        </p>
+        <p>
+          <label for="categoria">Categoría</label>
+          <select id="categoria" name="categoria" required>
+            <option value="">Selecciona una categoría</option>
+            <option>Perros</option>
+            <option>Gatos</option>
+            <option>Fauna Silvestre</option>
+          </select>
+        </p>
+        <fieldset>
+          <legend>Urgencia médica</legend>
+          <label><input type="radio" name="urgencia" value="alta" required> Alta</label>
+          <label><input type="radio" name="urgencia" value="media" required> Media</label>
+          <label><input type="radio" name="urgencia" value="baja" required> Baja</label>
+        </fieldset>
+        <p><label for="estado">Estado en que se encontró al animal (10 a 500 caracteres)</label></p>
+        <textarea id="estado" name="estado" rows="4" cols="30" required minlength="10" maxlength="500"></textarea>
+        <p><button type="submit">Validar y ver casos</button></p>
+      </form>
+      <article>
+        <h3>Ejemplo de descripción</h3>
+        <p>El perro llegó mojado, con collar azul y sin placa de identificación.</p>
+      </article>
+    </section>
+  </main>
+  <footer>
+    <p>© 2026 Refugio Huella · Prototipo académico</p>
+  </footer>
+</body>
+</html>
