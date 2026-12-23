@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel | Refugio Huella</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="layout.css">
+</head>
+<body>
+  <header>
+    <div class="barra">
+    <a class="marca" href="index.html"><img src="assets/img/huella.svg" width="42" height="42" alt=""> Huella</a>
+    <nav aria-label="Principal">
+      <a href="index.html" aria-current="page">Inicio</a>
+      <a href="reportar.html">Reportar ingreso</a>
+      <a href="rescates.html">Casos registrados</a>
+    </nav>
+    </div>
+  </header>
+  <main>
+    <div class="portada">
+      <div>
+        <p class="rotulo">PANEL DEL REFUGIO</p>
+        <h1>Resumen de rescates</h1>
+        <p>Tres animales bajo cuidado · Un caso de urgencia alta</p>
+      </div>
+      <a class="btn primario" href="reportar.html">+ Reportar ingreso</a>
+    </div>
+    <section>
+      <h2>Animales bajo cuidado</h2>
+      <div class="rejilla">
+        <article class="card">
+          <div class="ficha">
+            <img src="assets/img/mora.svg" alt="" width="56" height="56">
+            <div><h3>Mora</h3><small>R-002 · Gatos</small></div>
+            <span class="badge alta">Alta</span>
+          </div>
+          <p class="estado">En tratamiento</p>
+        </article>
+        <article class="card">
+          <div class="ficha">
+            <img src="assets/img/rio.svg" alt="" width="56" height="56">
+            <div><h3>Río</h3><small>R-001 · Fauna silvestre</small></div>
+            <span class="badge media">Media</span>
+          </div>
+          <p class="estado">Rescatado</p>
+        </article>
+        <article class="card">
+          <div class="ficha">
+            <img src="assets/img/sol.svg" alt="" width="56" height="56">
+            <div><h3>Sol</h3><small>R-003 · Perros</small></div>
+            <span class="badge baja">Baja</span>
+          </div>
+          <p class="estado">Disponible para adopción</p>
+        </article>
+      </div>
+    </section>
+    <article class="aviso">
+      <div><h2>Seguimiento prioritario</h2>
+        <p>Mora tiene pendiente una revisión veterinaria antes del alta.</p></div>
+      <a class="btn secundario" href="rescates.html#mora">Ver seguimiento</a>
+    </article>
+  </main>
+  <footer>
+    <p>© 2026 Refugio Huella · Prototipo académico</p>
+  </footer>
+</body>
+</html>

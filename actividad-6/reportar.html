@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reportar ingreso | Refugio Huella</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="layout.css">
+</head>
+<body>
+  <header>
+    <div class="barra">
+    <a class="marca" href="index.html"><img src="assets/img/huella.svg" width="42" height="42" alt=""> Huella</a>
+    <nav aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="reportar.html" aria-current="page">Reportar ingreso</a>
+      <a href="rescates.html">Casos registrados</a>
+    </nav>
+    </div>
+  </header>
+  <main>
+    <p class="rotulo">ADMISIÓN</p>
+    <h1>Reportar ingreso</h1>
+    <section class="card">
+      <h2>Datos del rescate</h2>
+      <p>Completa todos los campos con datos ficticios. La prueba no guarda cambios.</p>
+      <form class="ingreso" action="rescates.html" method="get">
+        <p>
+          <label for="nombre">Nombre provisional o título del caso</label>
+          <input class="campo" id="nombre" name="nombre" required minlength="2" maxlength="60" pattern=".*[^&#32;].*">
+        </p>
+        <p>
+          <label for="categoria">Categoría</label>
+          <select class="campo" id="categoria" name="categoria" required>
+            <option value="">Selecciona una categoría</option>
+            <option>Perros</option>
+            <option>Gatos</option>
+            <option>Fauna Silvestre</option>
+          </select>
+        </p>
+        <fieldset>
+          <legend>Urgencia médica</legend>
+          <label><input type="radio" name="urgencia" value="alta" required> Alta</label>
+          <label><input type="radio" name="urgencia" value="media" required> Media</label>
+          <label><input type="radio" name="urgencia" value="baja" required> Baja</label>
+        </fieldset>
+        <div class="ancho"><label for="estado">Estado en que se encontró al animal (10 a 500 caracteres)</label>
+        <textarea class="campo" id="estado" name="estado" rows="4" cols="30" required minlength="10" maxlength="500"></textarea></div>
+        <div class="fila ancho">
+          <button class="btn primario" type="submit">Validar y ver casos</button>
+          <button class="btn peligro" type="reset">Limpiar</button>
+        </div>
+      </form>
+      <article class="ejemplo">
+        <h3>Ejemplo de descripción</h3>
+        <p>El perro llegó mojado, con collar azul y sin placa de identificación.</p>
+      </article>
+    </section>
+  </main>
+  <footer>
+    <p>© 2026 Refugio Huella · Prototipo académico</p>
+  </footer>
+</body>
+</html>

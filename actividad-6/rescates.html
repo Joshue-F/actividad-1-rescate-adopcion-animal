@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Casos registrados | Refugio Huella</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="layout.css">
+</head>
+<body>
+  <header>
+    <div class="barra">
+    <a class="marca" href="index.html"><img src="assets/img/huella.svg" width="42" height="42" alt=""> Huella</a>
+    <nav aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="reportar.html">Reportar ingreso</a>
+      <a href="rescates.html" aria-current="page">Casos registrados</a>
+    </nav>
+    </div>
+  </header>
+  <main>
+    <p class="rotulo">SEGUIMIENTO</p>
+    <h1>Casos registrados</h1>
+    <p>Listado de ejemplo ordenado por urgencia médica.</p>
+    <div class="card listado">
+      <table>
+        <caption>Ingresos del refugio Huella</caption>
+        <thead>
+          <tr>
+            <th scope="col">Animal</th>
+            <th scope="col">Caso</th>
+            <th scope="col">Categoría</th>
+            <th scope="col">Urgencia</th>
+            <th scope="col">Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><span class="animal"><img src="assets/img/mora.svg" alt="" width="56" height="56">Mora</span></th>
+            <td data-label="Caso">R-002</td>
+            <td data-label="Categoría">Gatos</td>
+            <td data-label="Urgencia"><span class="badge alta">Alta</span></td>
+            <td data-label="Estado">En tratamiento</td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="animal"><img src="assets/img/rio.svg" alt="" width="56" height="56">Río</span></th>
+            <td data-label="Caso">R-001</td>
+            <td data-label="Categoría">Fauna silvestre</td>
+            <td data-label="Urgencia"><span class="badge media">Media</span></td>
+            <td data-label="Estado">Rescatado</td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="animal"><img src="assets/img/sol.svg" alt="" width="56" height="56">Sol</span></th>
+            <td data-label="Caso">R-003</td>
+            <td data-label="Categoría">Perros</td>
+            <td data-label="Urgencia"><span class="badge baja">Baja</span></td>
+            <td data-label="Estado">Disponible para adopción</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <article id="mora" class="aviso">
+      <div><h2>R-002 · Seguimiento de Mora</h2>
+        <p>El equipo veterinario revisará su evolución antes de autorizar el alta.</p></div>
+      <a class="btn primario" href="reportar.html">+ Reportar ingreso</a>
+    </article>
+  </main>
+  <footer>
+    <p>© 2026 Refugio Huella · Prototipo académico</p>
+  </footer>
+</body>
+</html>
