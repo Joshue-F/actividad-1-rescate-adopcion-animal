@@ -1,0 +1,10 @@
+actividad-6/index.html
+{"version":"26.12.22 (fa7043e)","messages":[]}
+actividad-6/reportar.html
+{"version":"26.12.22 (fa7043e)","messages":[]}
+actividad-6/rescates.html
+{"version":"26.12.22 (fa7043e)","messages":[]}
+actividad-6/layout.css
+{"version":"26.12.22 (fa7043e)","messages":[]}
+actividad-6/style.css
+{"version":"26.12.22 (fa7043e)","messages":[]}
