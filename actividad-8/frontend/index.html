@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Huella · Gestión del refugio</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><div><strong><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true" fill="currentColor">
+<circle cx="10" cy="24" r="7"/><circle cx="24" cy="12" r="8"/><circle cx="42" cy="12" r="8"/><circle cx="55" cy="24" r="7"/><path d="M32 26C22 26 4 49 14 56Q18 60 32 55Q46 60 50 56C60 49 42 26 32 26Z"/></svg> Huella</strong>
+<span id="user">Refugio animal</span><button id="salir" hidden>Salir</button></div></header>
+<main>
+<form id="login" class="panel">
+<small>REFUGIO HUELLA</small><h1>Acceso al refugio</h1>
+<p>Si es tu primera visita, elige un usuario y una contraseña y pulsa Crear cuenta.</p>
+<label>Usuario<input name="usuario" required pattern="[a-zA-Z0-9_\-]{3,32}" autocomplete="username" placeholder="Ej. voluntario01"></label>
+<label>Contraseña<input type="password" name="clave" required minlength="8" maxlength="128" autocomplete="current-password" placeholder="Mínimo 8 caracteres"></label>
+<div><button value="login">Entrar</button><button value="registro" class="alt">Crear cuenta</button></div>
+</form>
+<p id="msg" role="status"></p>
+<section id="panel" hidden>
+<nav><button id="rescates">Rescates</button><button id="productos">Productos</button></nav>
+<div class="hero"><small>PANEL DEL REFUGIO</small><h1 id="titulo"></h1><span id="total"></span></div>
+<div class="grid">
+<form id="editor" class="panel">
+<h2 id="accion"></h2>
+<fieldset id="animal">
+<label>Título<input name="titulo" required maxlength="90"></label>
+<label>Descripción<textarea name="descripcion" required maxlength="1000" rows="2"></textarea></label>
+<label>Categoría<select name="categoria"><option>Perro</option><option>Gato</option><option>Silvestre</option></select></label>
+<label>Urgencia<select name="urgencia"><option>Alta</option><option>Media</option><option>Baja</option></select></label>
+<label>Estado<select name="estado"><option>Rescatado</option><option>En Tratamiento</option><option>En Adopción</option><option>Adoptado</option></select></label>
+</fieldset>
+<fieldset id="insumo">
+<label>Producto<input name="nombre" required maxlength="90"></label>
+<label>Existencias<input name="stock" type="number" min="0" max="2147483647" required></label>
+</fieldset>
+<div><button>Guardar</button><button type="button" class="alt" id="cancelar">Cancelar</button></div>
+</form>
+<section><h2 id="lista"></h2><div id="items"></div></section>
+</div></section>
+</main></body></html>

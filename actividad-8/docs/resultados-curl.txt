@@ -1,0 +1,25 @@
+GET /salud 200
+{"api":"Huella","base":"PostgreSQL (PGlite)","conexion":"OK"}
+POST /auth/registro 201
+POST /auth/login 200
+POST /rescates 201
+{"id":1,"titulo":"Mora","descripcion":"Gata encontrada cerca del mercado.","categoria":"Gato","urgencia":"Alta","estado":"Rescatado"}
+GET /rescates 200
+[{"id":1,"titulo":"Mora","descripcion":"Gata encontrada cerca del mercado.","categoria":"Gato","urgencia":"Alta","estado":"Rescatado"}]
+GET /rescates/1 200
+{"id":1,"titulo":"Mora","descripcion":"Gata encontrada cerca del mercado.","categoria":"Gato","urgencia":"Alta","estado":"Rescatado"}
+PUT /rescates/1 200
+{"id":1,"titulo":"Mora","descripcion":"Gata encontrada cerca del mercado.","categoria":"Gato","urgencia":"Alta","estado":"En Tratamiento"}
+DELETE /rescates/1 200
+{"id":1}
+POST /productos 201
+{"id":1,"nombre":"Gasas","stock":14}
+GET /productos 200
+[{"id":1,"nombre":"Gasas","stock":14}]
+GET /productos/1 200
+{"id":1,"nombre":"Gasas","stock":14}
+PUT /productos/1 200
+{"id":1,"nombre":"Gasas","stock":12}
+DELETE /productos/1 200
+{"id":1}
+POST /auth/logout 200

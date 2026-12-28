@@ -1,0 +1,31 @@
+:root{--verde:#116455;--tinta:#153e35;--linea:#d4e1da}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 system-ui,sans-serif;color:var(--tinta);background:#f4f8f5}
+header{background:white;border-bottom:1px solid var(--linea)}
+header div,main{width:min(1080px,92%);margin:auto}
+header div,form div,nav,strong,article div{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header div{padding:14px 0}strong{font-size:26px;margin-right:auto;color:var(--verde)}
+main{padding:20px 0 48px}
+h1,h2,h3,p{margin:0 0 10px;overflow-wrap:anywhere}
+h1{font-size:clamp(26px,4vw,38px);letter-spacing:-.045em}
+h2{font-size:20px}small{letter-spacing:.12em;font-weight:750;font-size:12px}
+button,input,select,textarea{font:inherit;padding:9px 13px;border-radius:10px}
+button{background:var(--verde);color:white;border:0;font-weight:600;cursor:pointer}
+button:hover{filter:brightness(.88)}
+:focus-visible{outline:3px solid #5361bd;outline-offset:2px}
+.alt,button[aria-pressed=false]{background:#e9e8f7;color:#413c78}
+.danger{background:#fff0ed;color:#962334}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:12px}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+input,textarea,select{width:100%;display:block;background:white;border:1px solid #859f93;margin-top:4px;color:inherit;font-weight:400}
+textarea{resize:vertical}
+.panel,article{background:white;border:1px solid var(--linea);border-radius:18px;padding:22px;box-shadow:0 5px 16px #142f2707}
+#login{max-width:500px;margin:5vh auto 0;padding:clamp(20px,5vw,38px)}
+.hero{margin:18px 0 24px;background:linear-gradient(115deg,#ceeadd,#e2f2eb);padding:24px;border-radius:20px}
+.grid{display:grid;grid-template-columns: minmax(285px,36%) minmax(0,1fr);gap:26px;align-items:start}
+article{margin:12px 0;overflow-wrap:anywhere}
+article div{margin-top:16px}article span{display:inline-block;border-radius:20px;background:#e2f1e6;padding:4px 12px;font-weight:600;font-size:14px}
+[data-nivel=Alta]{background:#ffe6eb;color:#922338}
+[data-nivel=Media]{background:#fff0cb;color:#814700}
+#msg:not(:empty){margin:14px auto;padding:12px;border-left:4px solid var(--verde);background:white}
+@media(max-width:740px){.grid{grid-template-columns:minmax(0,1fr)}.panel,article{padding:16px}nav button{flex:1}}
