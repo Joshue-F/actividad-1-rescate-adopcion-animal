@@ -1,0 +1,17 @@
+digraph G {
+ graph [rankdir=TB, bgcolor="white",nodesep=.5,ranksep=.25]
+ node [shape=box,style="rounded",fontname="DejaVu Sans",fontsize=13,margin=".22,.12"]
+ edge [fontname="DejaVu Sans",fontsize=11,arrowsize=.65]
+ git[label="GitHub · rama develop"]
+ static[label="Render · sitio estático\nVite compila React"]
+ user[label="Navegador · SPA\nPanel, formulario y lista"]
+ api[label="Render · servicio web\nExpress y controladores REST"]
+ db[label="Neon · PostgreSQL\nUsuarios y rescates"]
+ git->static[label="  npm run build"]
+ git->api[label="  npm start"]
+ static->user[label="  HTML, CSS y JS"]
+ user->api[dir=both,label="  HTTPS / JSON"]
+ api->db[dir=both,label="  SQL sobre TLS"]
+ {rank=same;static;api}
+ {rank=same;user;db}
+}
